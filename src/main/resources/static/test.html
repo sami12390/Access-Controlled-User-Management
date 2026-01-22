@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Internship Portal — Modern</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --accent: #06b6d4;
+      --glass: rgba(255, 255, 255, 0.04)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial;
+      background: linear-gradient(180deg, #071126 0%, #0f172a 100%);
+      color: #e6eef8;
+      min-height: 100vh
+    }
+
+    /* layout */
+    .wrap {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px
+    }
+
+    .logo {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.2rem
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.95rem
+    }
+
+    /* pages */
+    .page {
+      display: none;
+      animation: fadeIn .45s ease both
+    }
+
+    .active {
+      display: block
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    /* center card */
+    .center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 22px;
+      border-radius: 12px;
+      width: 420px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6)
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 10px
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: transparent;
+      color: #e6eef8;
+      margin-top: 6px
+    }
+
+    /* nav */
+    .topnav {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px
+    }
+
+    .btn {
+      background: linear-gradient(90deg, var(--accent), #7dd3fc);
+      color: #021025;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.12)
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--accent)
+    }
+
+    /* internships grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 18px
+    }
+
+    .intern-card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--glass);
+      transition: transform .18s ease, box-shadow .18s ease;
+      position: relative;
+      overflow: hidden
+    }
+
+    .intern-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.6)
+    }
+
+    .intern-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff
+    }
+
+    .intern-meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 8px
+    }
+
+    .intern-badges {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .badge {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.8rem
+    }
+
+    .apply {
+      position: absolute;
+      right: 16px;
+      bottom: 16px
+    }
+
+    /* small utilities */
+    .muted {
+      color: var(--muted)
+    }
+
+    .center-sm {
+      text-align: center
+    }
+
+    /* admin table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px
+    }
+
+    th,
+    td {
+      padding: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      text-align: left;
+      color: #dfe9f3
+    }
+
+    .pill {
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      font-weight: 700
+    }
+
+    /* responsive tweaks */
+    @media(max-width:540px) {
+      .card {
+        width: 92vw
+      }
+    }
+
+    /* subtle button animation */
+    .btn-anim {
+      transition: transform .12s cubic-bezier(.2, .9, .3, 1)
+    }
+
+    .btn-anim:active {
+      transform: scale(.98)
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">InternPortal</div>
+      <div class="sub">Student & Admin — Apply, Review, Approve</div>
+    </header>
+
+    <!-- STUDENT LOGIN PAGE -->
+    <section id="student-login" class="page active">
+      <div class="center">
+        <div class="card">
+          <h2 style="margin:0">Student Login / Register</h2>
+          <p class="muted">Login with your email or create a new account below.</p>
+
+          <label for="stuEmail">Email</label>
+          <input id="stuEmail" placeholder="you@example.com" />
+
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <button class="btn btn-anim" onclick="studentLogin()">Login</button>
+            <button class="btn ghost btn-anim" onclick="showPage('student-register')">Register</button>
+            <button class="btn ghost btn-anim" onclick="showPage('admin-login')">Admin</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT REGISTER PAGE -->
+    <section id="student-register" class="page">
+      <div class="center">
+        <div class="card">
+          <h2 style="margin:0">Create Account</h2>
+          <p class="muted">Simple registration — email + name</p>
+          <label>Name</label>
+          <input id="regName" />
+          <label>Email</label>
+          <input id="regEmail" />
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn btn-anim" onclick="studentRegister()">Create</button>
+            <button class="btn ghost btn-anim" onclick="showPage('student-login')">Back</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN LOGIN PAGE -->
+    <section id="admin-login" class="page">
+      <div class="center">
+        <div class="card">
+          <h2 style="margin:0">Admin Login</h2>
+          <p class="muted">Enter admin password (demo)</p>
+          <label>Password</label>
+          <input id="adminPass" type="password" />
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn btn-anim" onclick="adminLogin()">Login as Admin</button>
+            <button class="btn ghost btn-anim" onclick="showPage('student-login')">Back</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT DASHBOARD (AFTER LOGIN) -->
+    <section id="student-dashboard" class="page">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <h2 style="margin:0">Welcome, <span id="studentNameDisplay"></span></h2>
+          <div class="muted">Explore opportunities — card layout with smooth effects</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-anim" onclick="showPage('student-dashboard')">Home</button>
+          <button class="btn ghost btn-anim" onclick="studentLogout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="grid" id="internshipsGrid"></div>
+
+      <h3 style="margin-top:26px">My Applications</h3>
+      <div id="myApplications"></div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="admin-dashboard" class="page">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <h2 style="margin:0">Admin Panel</h2>
+          <div class="muted">Manage internships & review applications</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-anim" onclick="adminLogout()">Logout Admin</button>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:8px">
+        <input id="newTitle" placeholder="Position title" />
+        <input id="newCompany" placeholder="Company" />
+        <input id="newType" placeholder="Type (Remote/Onsite)" />
+        <button class="btn btn-anim" onclick="addListing()">Add Listing</button>
+      </div>
+
+      <h3 style="margin-top:18px">Listings</h3>
+      <div id="adminListings" class="grid"></div>
+
+      <h3 style="margin-top:18px">Applications</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Internship</th>
+            <th>Cover</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="adminApps"></tbody>
+      </table>
+    </section>
+
+  </div>
+
+  <script>
+    // Keys
+    const USERS_KEY = 'sip_users_v2';
+    const LISTINGS_KEY = 'sip_listings_v2';
+    const APPS_KEY = 'sip_apps_v2';
+    const ADMIN_PWD = 'admin123'; // demo only
+
+    // Simple router
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Storage helpers
+    function load(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; } }
+    function save(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+
+    // seed
+    function seedListings() {
+      const s = [
+        { id: uid(), title: 'Frontend Developer Intern', company: 'PixelCraft', type: 'Remote', skills: 'HTML,CSS,JS', desc: 'Work on UI components' },
+        { id: uid(), title: 'Backend Developer Intern', company: 'CodeForge', type: 'Onsite', skills: 'Node.js,DB', desc: 'APIs and services' },
+        { id: uid(), title: 'ML Intern', company: 'DataNext', type: 'Remote', skills: 'Python,ML', desc: 'Models and experiments' },
+        { id: uid(), title: 'Cloud Intern', company: 'CloudOps', type: 'Remote', skills: 'AWS,Docker', desc: 'Cloud infra' },
+        { id: uid(), title: 'Cybersecurity Intern', company: 'SecureShield', type: 'Onsite', skills: 'Security,Networking', desc: 'Security audits' }
+      ]; save(LISTINGS_KEY, s); return s;
+    }
+
+    // ensure listings exist
+    if (load(LISTINGS_KEY).length === 0) seedListings();
+
+    // uid
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+    // STUDENT flows
+    function studentRegister() {
+      const name = document.getElementById('regName').value.trim(); const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      if (!name || !email) return alert('Name and email required');
+      const users = load(USERS_KEY); if (users.some(u => u.email === email)) return alert('Email already registered');
+      users.push({ id: uid(), name, email }); save(USERS_KEY, users); alert('Registered — you can now login'); showPage('student-login');
+    }
+
+    function studentLogin() {
+      const email = document.getElementById('stuEmail').value.trim().toLowerCase(); if (!email) return alert('Email required');
+      const users = load(USERS_KEY); const u = users.find(x => x.email === email); if (!u) return alert('Not registered — please create an account');
+      localStorage.setItem('currentStudent', JSON.stringify(u)); showStudentDashboard();
+    }
+
+    function showStudentDashboard() {
+      const u = JSON.parse(localStorage.getItem('currentStudent') || 'null'); if (!u) return showPage('student-login');
+      document.getElementById('studentNameDisplay').textContent = u.name; showPage('student-dashboard'); renderInternships(); renderMyApps();
+    }
+
+    function studentLogout() { localStorage.removeItem('currentStudent'); showPage('student-login'); }
+
+    // INTERN LISTINGS — student view
+    function renderInternships() {
+      const list = load(LISTINGS_KEY); const grid = document.getElementById('internshipsGrid'); grid.innerHTML = '';
+      list.forEach(l => {
+        const div = document.createElement('div'); div.className = 'intern-card'; div.innerHTML = `
+        <div class="intern-title">${escapeHtml(l.title)}</div>
+        <div class="intern-meta">${escapeHtml(l.company)} • ${escapeHtml(l.type)}</div>
+        <div class="intern-badges"><div class="badge">${escapeHtml(l.skills || '—')}</div></div>
+        <div style="margin-top:10px;color:var(--muted);font-size:0.9rem">${escapeHtml(l.desc || '')}</div>
+        <div class="apply"><button class="btn btn-anim" onclick="applyTo('${l.id}')">Apply</button></div>
+      `; grid.appendChild(div);
+      });
+    }
+
+    function applyTo(id) {
+      const cur = JSON.parse(localStorage.getItem('currentStudent') || 'null'); if (!cur) return alert('Login required');
+      const apps = load(APPS_KEY);
+      if (apps.some(a => a.listingId === id && a.email === cur.email)) return alert('Already applied');
+      const listing = load(LISTINGS_KEY).find(x => x.id === id);
+      const cover = prompt('Write a short cover letter (optional, one line):', ''); if (cover === null) return; // cancel
+
+      apps.push({ id: uid(), listingId: id, listingTitle: listing.title, email: cur.email, name: cur.name, cover: cover.slice(0, 500), status: 'pending', appliedAt: Date.now() });
+      save(APPS_KEY, apps); alert('Application submitted'); renderMyApps(); renderAdminApps();
+    }
+
+    function renderMyApps() {
+      const cur = JSON.parse(localStorage.getItem('currentStudent') || 'null'); const box = document.getElementById('myApplications'); box.innerHTML = ''; if (!cur) return box.innerHTML = '<div class="muted">Login to see your applications</div>';
+      const apps = load(APPS_KEY).filter(a => a.email === cur.email);
+      if (apps.length === 0) box.innerHTML = '<div class="muted">No applications yet</div>';
+      apps.forEach(a => { const d = document.createElement('div'); d.className = 'intern-card'; d.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div><strong>${escapeHtml(a.listingTitle)}</strong><div class="muted" style="margin-top:6px">Status: <span class="pill">${escapeHtml(a.status)}</span></div></div><div class="muted small">${new Date(a.appliedAt).toLocaleString()}</div></div>`; box.appendChild(d); });
+    }
+
+    // ADMIN flows
+    function adminLogin() { const p = document.getElementById('adminPass').value; if (p !== ADMIN_PWD) return alert('Wrong password'); localStorage.setItem('currentAdmin', 'true'); showPage('admin-dashboard'); renderAdminListings(); renderAdminApps(); }
+    function adminLogout() { localStorage.removeItem('currentAdmin'); showPage('admin-login'); }
+
+    function addListing() {
+      const t = document.getElementById('newTitle').value.trim(); const c = document.getElementById('newCompany').value.trim(); const ty = document.getElementById('newType').value.trim(); if (!t || !c) return alert('Title and company required');
+      const list = load(LISTINGS_KEY); const item = { id: uid(), title: t, company: c, type: ty || 'Remote', skills: '—', desc: '' }; list.unshift(item); save(LISTINGS_KEY, list); renderAdminListings(); renderInternships(); alert('Added'); document.getElementById('newTitle').value = ''; document.getElementById('newCompany').value = '';
+    }
+
+    function deleteListing(id) { if (!confirm('Delete this listing?')) return; let list = load(LISTINGS_KEY); list = list.filter(l => l.id !== id); save(LISTINGS_KEY, list); renderAdminListings(); renderInternships(); }
+
+    function renderAdminListings() { const list = load(LISTINGS_KEY); const box = document.getElementById('adminListings'); box.innerHTML = ''; list.forEach(l => { const d = document.createElement('div'); d.className = 'intern-card'; d.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div><strong>${escapeHtml(l.title)}</strong><div class="muted">${escapeHtml(l.company)} • ${escapeHtml(l.type)}</div></div><div><button class="btn ghost btn-anim" onclick="deleteListing('${l.id}')">Delete</button></div></div>`; box.appendChild(d); }); }
+
+    function renderAdminApps() {
+      const apps = load(APPS_KEY); const tbody = document.getElementById('adminApps'); tbody.innerHTML = ''; if (apps.length === 0) { tbody.innerHTML = '<tr><td colspan="5" class="muted">No applications yet</td></tr>'; return; }
+      apps.forEach(a => { const tr = document.createElement('tr'); tr.innerHTML = `<td>${escapeHtml(a.name)}<div class="muted">${escapeHtml(a.email)}</div></td><td>${escapeHtml(a.listingTitle)}</td><td>${escapeHtml(a.cover || '—')}</td><td><span class="pill">${escapeHtml(a.status)}</span></td><td style="text-align:right"><button class="btn btn-anim" onclick="changeApp('${a.id}','approved')">Approve</button> <button class="btn ghost btn-anim" onclick="changeApp('${a.id}','rejected')">Reject</button></td>`; tbody.appendChild(tr); });
+    }
+
+    function changeApp(id, status) { const apps = load(APPS_KEY); const idx = apps.findIndex(a => a.id === id); if (idx === -1) return; apps[idx].status = status; save(APPS_KEY, apps); renderAdminApps(); renderMyApps(); alert('Application ' + status); }
+
+    // utilities
+    function escapeHtml(s) { return String(s || '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'); }
+
+    // init on load
+    (function init() { if (localStorage.getItem('currentAdmin')) showPage('admin-dashboard'); else if (localStorage.getItem('currentStudent')) showStudentDashboard(); else showPage('student-login'); renderAdminApps(); renderAdminListings(); })();
+
+  </script>
+</body>
+
+</html>

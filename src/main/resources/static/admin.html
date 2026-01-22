@@ -1,0 +1,427 @@
+<!-- <!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f6f8fb;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #2563eb;
+      color: white;
+      padding: 10px 20px;
+    }
+
+    .header-logo-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .header-logo-section img {
+      height: 100px;
+    }
+
+    .header-welcome-text {
+      margin-left: 32vw;
+      font-size: 40px;
+      font-weight: 600;
+    }
+
+    .header-login-time {
+      font-size: 14px;
+    }
+
+    main {
+      display: flex;
+      max-width: 1000px;
+      /* margin: auto; */
+      min-height: calc(100vh - 120px);
+      position: relative;
+    }
+
+    /* Left sidebar */
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px;
+      
+      border-right: 2px solid #ccc;
+      min-height: 100%;
+      box-sizing: border-box;
+     
+    }
+
+    .sidebar-section {
+      background: white;
+      border-right: 2px solid #e5e7eb;
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .sidebar-button {
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      margin-bottom: 20px;
+      /* padding-left: 5px; */
+    }
+
+    /* Main content area (flat) */
+    .dashboard-content {
+      flex: 1;
+      /* background: white; */
+      padding: 20px;
+      border-radius: 0;
+      /* flat */
+      text-align: left;
+      font-size: 18px;
+      margin-left: 20px;
+      position: relative;
+    
+    }
+
+    /* Hamburger icon */
+    .hamburger-icon {
+      font-size: 24px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      display: inline-block;
+    }
+
+    /* Slide bar relative to hamburger */
+    .hamburger-slidebar {
+      position: absolute;
+      top: 30px;
+      left: 0;
+      width: 200px;
+      background: #2563eb;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      display: none;
+      z-index: 1000;
+    }
+
+    .slidebar-button {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+      padding: 10px;
+      background: white;
+      color: #2563eb;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-logo-section">
+      <img src="https://static.thenounproject.com/png/662836-200.png" alt="Project Logo">
+      <div class="header-welcome-text">Welcome Admin</div>
+    </div>
+    <div class="header-login-time" id="loginTime"></div>
+  </header>
+
+  <main>
+   
+    <div class="sidebar-section">
+      <button id="adminAccessBtn" class="sidebar-button">Admin Access</button>
+    </div>
+
+    
+    <div class="dashboard-content">
+      <span class="hamburger-icon" id="hamburger">&#9776;
+       
+        <div class="hamburger-slidebar" id="slidebar">
+          <button class="slidebar-button" onclick="alert('Option 1 clicked')">Option 1</button>
+          <button class="slidebar-button" onclick="alert('Option 2 clicked')">Option 2</button>
+          <button class="slidebar-button" onclick="alert('Option 3 clicked')">Option 3</button>
+        </div>
+      </span>
+    </div>
+  </main>
+
+  <script>
+    
+    const role = localStorage.getItem("role");
+    if (role !== "ADMIN") {
+      alert("Access denied!");
+      window.location.href = "login.html";
+    }
+
+    // Display login time
+    const loginTime = localStorage.getItem("loginTime");
+    if (loginTime) {
+      document.getElementById("loginTime").innerText = "Login Time: " + loginTime;
+    } else {
+      document.getElementById("loginTime").innerText = "Login Time: N/A";
+    }
+
+    // Admin Access button
+    document.getElementById("adminAccessBtn").onclick = () => {
+      window.location.href = "user-search.html";
+    };
+
+    // Hamburger logic
+    const hamburger = document.getElementById('hamburger');
+    const slidebar = document.getElementById('slidebar');
+
+    hamburger.addEventListener('click', () => {
+      slidebar.style.display = slidebar.style.display === "block" ? "none" : "block";
+    });
+
+    // Close slidebar if clicked outside
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target)) {
+        slidebar.style.display = "none";
+      }
+    });
+  </script>
+</body>
+
+</html> -->
+
+
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f6f8fb;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #2563eb;
+      color: white;
+      padding: 10px 20px;
+    }
+
+    .header-logo-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .header-logo-section img {
+      height: 100px;
+    }
+
+    .header-welcome-text {
+      margin-left: 32vw;
+      font-size: 40px;
+      font-weight: 600;
+    }
+
+    .header-login-time {
+      font-size: 14px;
+    }
+
+    main {
+      display: flex;
+      max-width: 1000px;
+      min-height: calc(100vh - 120px);
+      position: relative;
+    }
+
+    /* Left sidebar */
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px;
+      border-right: 2px solid #ccc;
+      background: white;
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .sidebar-button {
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .dashboard-content {
+      flex: 1;
+      padding: 20px;
+      margin-left: 20px;
+      position: relative;
+    }
+
+    /* Hamburger icon */
+    .hamburger-icon {
+      font-size: 24px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+
+    /* Slide bar relative to hamburger */
+    .hamburger-slidebar {
+      position: absolute;
+      top: 30px;
+      left: 0;
+      width: 200px;
+      background: #2563eb;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      display: none;
+      z-index: 1000;
+    }
+
+    .slidebar-button {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+      padding: 10px;
+      background: white;
+      color: #2563eb;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-logo-section">
+      <img src="https://static.thenounproject.com/png/662836-200.png" alt="Project Logo">
+      <div class="header-welcome-text">Welcome Admin</div>
+    </div>
+    <div class="header-login-time" id="loginTime"></div>
+  </header>
+
+  <main>
+    <div class="sidebar-section">
+      <button id="adminAccessBtn" class="sidebar-button">Admin Access</button>
+    </div>
+
+    <div class="dashboard-content">
+      <span class="hamburger-icon" id="hamburger">&#9776;
+        <div class="hamburger-slidebar" id="slidebar">
+          <button class="slidebar-button" onclick="alert('Option 1 clicked')">Option 1</button>
+          <button class="slidebar-button" onclick="alert('Option 2 clicked')">Option 2</button>
+          <button class="slidebar-button" onclick="alert('Option 3 clicked')">Option 3</button>
+        </div>
+      </span>
+    </div>
+  </main>
+
+  <!-- <script>
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+
+    if (!token) {
+      alert("Login again!");
+      window.location.href = "login.html";
+    }
+
+    if (role !== "ADMIN") {
+      alert("Access denied!");
+      window.location.href = "login.html";
+    }
+
+    const loginTime = localStorage.getItem("loginTime");
+    document.getElementById("loginTime").innerText = "Login Time: " + (loginTime || "N/A");
+
+    document.getElementById("adminAccessBtn").onclick = () => {
+      window.location.href = "user-search.html";
+    };
+
+    const hamburger = document.getElementById('hamburger');
+    const slidebar = document.getElementById('slidebar');
+
+    hamburger.addEventListener('click', () => {
+      slidebar.style.display = slidebar.style.display === "block" ? "none" : "block";
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target)) {
+        slidebar.style.display = "none";
+      }
+    });
+  </script> -->
+
+  <script>
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+
+    // Redirect if no token or not ADMIN
+    if (!token) {
+      alert("Login again!");
+      window.location.href = "login.html";
+    }
+
+    if (role !== "ADMIN") {
+      alert("Access denied!");
+      window.location.href = "login.html";
+    }
+
+    // Display login time
+    const loginTime = localStorage.getItem("loginTime");
+    document.getElementById("loginTime").innerText = "Login Time: " + (loginTime || "N/A");
+
+    // Admin access button example
+document.getElementById("adminAccessBtn").onclick = () => {
+  window.location.href = "user-search.html";
+};
+
+
+
+    // Hamburger menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const slidebar = document.getElementById('slidebar');
+
+    hamburger.addEventListener('click', () => {
+      slidebar.style.display = slidebar.style.display === "block" ? "none" : "block";
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target)) {
+        slidebar.style.display = "none";
+      }
+    });
+  </script>
+
+
+</body>
+
+</html>

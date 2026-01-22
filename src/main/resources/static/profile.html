@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>User Profile</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f6f8fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .info {
+      margin-bottom: 10px;
+    }
+
+    .tick {
+      font-weight: bold;
+      color: green;
+    }
+
+    .cross {
+      font-weight: bold;
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2>Details</h2>
+    <div class="info"><strong>First Name:</strong> <span id="firstName"></span></div>
+    <div class="info"><strong>Last Name:</strong> <span id="lastName"></span></div>
+    <div class="info"><strong>Username:</strong> <span id="username"></span></div>
+    <div class="info"><strong>Email:</strong> <span id="email"></span></div>
+    <div class="info"><strong>Phone:</strong> <span id="phone"></span></div>
+    <div class="info"><strong>Address:</strong> <span id="address"></span></div>
+    <div class="info"><strong>Uploaded ID:</strong> <span id="uploadedId"></span></div>
+  </div>
+
+  <!-- <script>
+    const userId = localStorage.getItem("userId");
+
+    if (!userId) {
+      alert("User not logged in!");
+      window.location.href = "login.html";
+    }
+
+    async function loadUserDetails() {
+      try {
+        const res = await fetch(`/api/users/${userId}`);
+        if (!res.ok) throw new Error("Failed to fetch user details");
+
+        const user = await res.json();
+
+        document.getElementById("firstName").textContent = user.firstName;
+        document.getElementById("lastName").textContent = user.lastName;
+        document.getElementById("username").textContent = user.username;
+        document.getElementById("email").textContent = user.email;
+        document.getElementById("phone").textContent = user.phone;
+        document.getElementById("address").textContent =
+          `${user.address}, ${user.city}, ${user.state}, ${user.country}, ${user.zipCode}`;
+
+        // Uploaded ID tickmark or cross
+        document.getElementById("uploadedId").innerHTML =
+          user.uploadedImage ? "<span class='tick'>✔️ Uploaded</span>" : "<span class='cross'>❌ Not Uploaded</span>";
+
+      } catch (err) {
+        console.error(err);
+        alert("Error loading profile");
+      }
+    }
+
+    loadUserDetails();
+  </script> -->
+
+
+
+
+  <script>
+  const token = localStorage.getItem("token");
+  const userId = localStorage.getItem("userId");
+
+  if (!token) {
+    alert("Login required!");
+    window.location.href = "login.html";
+  }
+
+  if (!userId) {
+    alert("User not logged in!");
+    window.location.href = "login.html";
+  }
+
+  async function loadUserDetails() {
+    try {
+      const res = await fetch(`/api/users/${userId}`, {
+        headers: {
+          "Authorization": "Bearer " + token
+        }
+      });
+
+      if (!res.ok) throw new Error("Failed");
+
+      const user = await res.json();
+
+      document.getElementById("firstName").textContent = user.firstName;
+      document.getElementById("lastName").textContent = user.lastName;
+      document.getElementById("username").textContent = user.username;
+      document.getElementById("email").textContent = user.email;
+      document.getElementById("phone").textContent = user.phone;
+      document.getElementById("address").textContent =
+        `${user.address}, ${user.city}, ${user.state}, ${user.country}, ${user.zipCode}`;
+
+      document.getElementById("uploadedId").innerHTML =
+        user.uploadedImage ? "<span class='tick'>✔️ Uploaded</span>" :
+          "<span class='cross'>❌ Not Uploaded</span>";
+
+    } catch (err) {
+      console.error(err);
+      alert("Error loading profile!");
+    }
+  }
+
+  loadUserDetails();
+</script>
+
+</body>
+
+</html>

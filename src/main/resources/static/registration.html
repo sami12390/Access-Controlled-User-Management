@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f6f8fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-top: 4px;
+    }
+
+    small {
+      font-size: 12px;
+      color: #555;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .msg {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .success {
+      background: #ecfdf5;
+      color: #064e3b;
+      border: 1px solid #bbf7d0;
+    }
+
+    .failure {
+      background: #fff1f2;
+      color: #7f1d1d;
+      border: 1px solid #fecaca;
+    }
+
+    .msg a {
+      color: #2563eb;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .msg a:hover {
+      text-decoration: underline;
+    }
+
+    .heading {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2 class="heading">Register</h2>
+    <form id="regForm" novalidate>
+      <label>First Name
+        <input type="text" id="firstName" required>
+      </label>
+      <label>Last Name
+        <input type="text" id="lastName" required>
+      </label>
+      <label>Username
+        <input type="text" id="username" required>
+        <small>At least 3 characters, letters, numbers, underscores</small>
+      </label>
+      <label>Email
+        <input type="email" id="email" required>
+      </label>
+      <label>Password
+        <input type="password" id="password" required>
+        <small>At least 8 characters</small>
+      </label>
+      <label>Phone
+        <input type="text" id="phone" required>
+        <small>10 digits minimum, numbers only</small>
+      </label>
+      <label>Zip Code
+        <input type="text" id="zipCode" required placeholder="Enter 6-digit pincode">
+      </label>
+      <label>Country
+        <select id="country" disabled></select>
+      </label>
+      <label>State
+        <select id="state" disabled></select>
+      </label>
+      <label>City
+        <select id="city" disabled></select>
+      </label>
+      <label>Address
+        <input type="text" id="address" required>
+      </label>
+      <button class="btn" type="submit">Register</button>
+    </form>
+
+    <div id="successMsg" class="msg success"></div>
+    <div id="failureMsg" class="msg failure"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('regForm');
+    const successMsg = document.getElementById('successMsg');
+    const failureMsg = document.getElementById('failureMsg');
+
+    function showSuccess(msg) {
+      failureMsg.style.display = 'none';
+      successMsg.innerHTML = msg;
+      successMsg.style.display = 'block';
+    }
+
+    function showFailure(msg) {
+      successMsg.style.display = 'none';
+      failureMsg.innerHTML = msg;
+      failureMsg.style.display = 'block';
+    }
+
+    // 🔍 Auto Fetch country/state/city when ZIP code entered
+    document.getElementById("zipCode").addEventListener("blur", async () => {
+      const pin = document.getElementById("zipCode").value.trim();
+      if (pin.length === 6) {
+        try {
+          // ⚠️ Update this URL if backend runs on another port (e.g. 8080)
+          const res = await fetch(`http://localhost:8080/api/zipcode/${pin}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.country) {
+              document.getElementById("country").innerHTML = `<option>${data.country}</option>`;
+              document.getElementById("state").innerHTML = `<option>${data.state}</option>`;
+              document.getElementById("city").innerHTML = `<option>${data.city}</option>`;
+
+              document.getElementById("country").disabled = false;
+              document.getElementById("state").disabled = false;
+              document.getElementById("city").disabled = false;
+            } else {
+              alert("⚠️ Invalid or unknown ZIP code.");
+            }
+          } else {
+            alert("❌ Zip code not found in database");
+          }
+        } catch (err) {
+          console.error(err);
+          alert("Server error while fetching zip code");
+        }
+      }
+    });
+
+    // 📨 Register form submission
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const payload = {
+        firstName: document.getElementById('firstName').value.trim(),
+        lastName: document.getElementById('lastName').value.trim(),
+        username: document.getElementById('username').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        zipCode: document.getElementById('zipCode').value.trim(),
+        country: document.getElementById('country').value,
+        state: document.getElementById('state').value,
+        city: document.getElementById('city').value,
+        address: document.getElementById('address').value.trim()
+      };
+
+      try {
+        const res = await fetch("http://localhost:8080/api/users/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          showSuccess(`${data.message} <a href="${data.loginLink}">Login</a>`);
+          form.reset();
+        } else {
+          showFailure(`${data.error || "Registration failed"} <br><a href="${data.loginLink || '#'}">Try again</a>`);
+        }
+      } catch (err) {
+        console.error(err);
+        showFailure("Server error: " + err.message);
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 60px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #0088ff;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #006ad1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>User Registration</h2>
+
+    <form id="registerForm">
+
+        <label>Name</label>
+        <input type="text" id="name" required>
+
+        <label>Email</label>
+        <input type="email" id="email" required>
+
+        <label>Password</label>
+        <input type="password" id="password" required>
+
+        <label>Phone Number</label>
+        <input type="text" id="phone" required>
+
+        <label>Pincode</label>
+        <input type="text" id="pin" required onblur="fetchZip()">
+
+        <label>City</label>
+        <input type="text" id="city" readonly>
+
+        <label>State</label>
+        <input type="text" id="state" readonly>
+
+        <label>Role</label>
+        <select id="role" required>
+            <option value="USER">USER</option>
+            <option value="ADMIN">ADMIN</option>
+        </select>
+
+        <button type="submit">Register</button>
+
+    </form>
+</div>
+
+<script>
+    async function fetchZip() {
+        const pin = document.getElementById("pin").value;
+
+        if (pin.length !== 6) return;
+
+        try {
+            const res = await fetch(`/api/zipcode/${pin}`);
+
+            if (!res.ok) {
+                document.getElementById("city").value = "";
+                document.getElementById("state").value = "";
+                return;
+            }
+
+            const data = await res.json();
+            document.getElementById("city").value = data.city;
+            document.getElementById("state").value = data.state;
+
+        } catch (err) {
+            console.log(err);
+        }
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const userData = {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            password: document.getElementById("password").value,
+            phone: document.getElementById("phone").value,
+            pin: document.getElementById("pin").value,
+            city: document.getElementById("city").value,
+            state: document.getElementById("state").value,
+            role: document.getElementById("role").value
+        };
+
+        try {
+            const res = await fetch(`/api/users/register`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(userData)
+            });
+
+            if (res.ok) {
+                alert("User Registered Successfully!");
+                window.location.href = "login.html";
+            } else {
+                alert("Registration Failed");
+            }
+        } catch (err) {
+            console.log(err);
+        }
+    });
+</script>
+
+</body>
+</html> -->

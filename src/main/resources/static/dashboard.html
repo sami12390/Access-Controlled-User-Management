@@ -1,0 +1,352 @@
+<!-- <!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f6f8fb;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+      margin-top: 20vh;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2 id="welcomeText">Welcome!</h2>
+    <div id="roleText"></div>
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <script>
+    // Get user info from URL query params
+    const params = new URLSearchParams(window.location.search);
+    const role = params.get("role");
+    const id = params.get("id");
+
+    if (!role || !id) {
+      // Not logged in
+      window.location.href = "login.html";
+    }
+
+    // Show role and welcome text
+    document.getElementById("welcomeText").innerText = `Welcome ${role} user!`;
+    document.getElementById("roleText").innerText = `Role: ${role}`;
+
+    // Logout
+    document.getElementById("logoutBtn").onclick = () => {
+      window.location.href = "login.html";
+    };
+  </script>
+</body>
+
+</html> -->
+
+
+
+
+
+
+<!-- <!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background: #f6f8fb;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+            margin-top: 30vh;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .tick {
+            color: green;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2 id="welcomeText">Welcome!</h2>
+        <div id="actions">
+            <button id="detailsBtn">Details</button>
+            <button id="uploadBtn">Upload ID</button>
+            <input type="file" id="fileInput" accept="image/*">
+        </div>
+        <div id="uploadStatus"></div>
+    </div>
+
+    <script>
+        const userId = localStorage.getItem("userId");
+        const role = localStorage.getItem("role");
+
+        if (!userId || !role) window.location.href = "login.html";
+
+        if (role === "ADMIN") {
+            window.location.href = "user.html"; // admin → user list
+        } else {
+            // Fetch user info
+            fetch(`/api/users/${userId}`)
+                .then(res => res.json())
+                .then(user => {
+                    document.getElementById("welcomeText").innerText = `Welcome ${user.firstName}!`;
+
+                    // Details button
+                    document.getElementById("detailsBtn").onclick = () => {
+                        window.location.href = `profile.html?id=${user.id}`;
+                    };
+
+                    // Check if image uploaded
+                    // if (user.uploadedImage) {
+                    //     const tick = document.createElement("div");
+                    //     tick.className = "tick";
+                    //     tick.innerText = "✔ Upload ID uploaded";
+                    //     document.getElementById("uploadStatus").appendChild(tick);
+                    // }
+                });
+
+            // Upload button triggers file input
+            const uploadBtn = document.getElementById("uploadBtn");
+            const fileInput = document.getElementById("fileInput");
+
+            uploadBtn.onclick = () => fileInput.click();
+
+            fileInput.onchange = async () => {
+                const file = fileInput.files[0];
+                if (!file) return;
+
+                const formData = new FormData();
+                formData.append("file", file);
+
+                try {
+                    const res = await fetch(`/api/users/${userId}/upload`, {
+                        method: "POST",
+                        body: formData
+                    });
+                    if (res.ok) {
+                        const tick = document.createElement("div");
+                        tick.className = "tick";
+                        tick.innerText = "✔ Upload ID uploaded";
+                        document.getElementById("uploadStatus").innerHTML = ""; // clear previous
+                        document.getElementById("uploadStatus").appendChild(tick);
+                    } else {
+                        alert("Upload failed");
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert("Server error");
+                }
+            };
+        }
+    </script>
+</body>
+
+</html> -->
+
+
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background: #f6f8fb;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+            margin-top: 30vh;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .tick {
+            color: green;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2 id="welcomeText">Welcome!</h2>
+
+        <div id="actions">
+            <button id="detailsBtn">Details</button>
+            <button id="uploadBtn">Upload ID</button>
+            <input type="file" id="fileInput" accept="image/*">
+        </div>
+
+        <div id="uploadStatus"></div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem("token");
+        const userId = localStorage.getItem("userId");
+        const role = localStorage.getItem("role");
+
+        if (!token) {
+            window.location.href = "login.html";
+        }
+
+        if (!userId || !role) {
+            window.location.href = "login.html";
+        }
+
+        if (role === "ADMIN") {
+            window.location.href = "user.html";
+        }
+
+        // Fetch user info
+        fetch(`/api/users/${userId}`, {
+            headers: { "Authorization": `Bearer ${token}` }
+        })
+            .then(res => res.json())
+            .then(user => {
+                document.getElementById("welcomeText")
+                    .innerText = `Welcome ${user.firstName}!`;
+
+                document.getElementById("detailsBtn").onclick = () => {
+                    window.location.href = `profile.html?id=${user.id}`;
+                };
+            });
+
+        const uploadBtn = document.getElementById("uploadBtn");
+        const fileInput = document.getElementById("fileInput");
+
+        uploadBtn.onclick = () => fileInput.click();
+
+        fileInput.onchange = async () => {
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            const res = await fetch(`/api/users/${userId}/upload`, {
+                method: "POST",
+                headers: { "Authorization": `Bearer ${token}` },
+                body: formData
+            });
+
+            if (res.ok) {
+                document.getElementById("uploadStatus").innerHTML =
+                    `<div class="tick">✔ Upload ID uploaded</div>`;
+            } else {
+                alert("Upload failed");
+            }
+        };
+    </script>
+</body>
+
+</html>

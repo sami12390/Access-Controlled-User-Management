@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Edit User</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f6f8fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      width: 400px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #2563eb;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="form-container">
+    <h2>Edit User</h2>
+    <form id="editForm">
+      <label for="firstName">First Name</label>
+      <input type="text" id="firstName" name="firstName" required />
+
+      <label for="lastName">Last Name</label>
+      <input type="text" id="lastName" name="lastName" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="phone">Phone</label>
+      <input type="text" id="phone" name="phone" required />
+
+      <label for="address">Address</label>
+      <textarea id="address" name="address" rows="3"></textarea>
+
+      <label for="pincode">ZIP / Pincode</label>
+      <input type="text" id="pincode" name="pincode" required />
+
+      <label for="country">Country</label>
+      <input type="text" id="country" name="country" readonly />
+
+      <label for="state">State</label>
+      <input type="text" id="state" name="state" readonly />
+
+      <label for="city">City</label>
+      <input type="text" id="city" name="city" readonly />
+
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+
+      <button type="submit">Save Changes</button>
+    </form>
+  </div>
+
+  <!-- <script>
+    const params = new URLSearchParams(window.location.search);
+    const userId = params.get("id");
+
+    // Load user data and auto-fetch latest location
+    async function loadUser() {
+      try {
+        const res = await fetch(`/api/users/${userId}`);
+        if (!res.ok) throw new Error("Failed to fetch user");
+        const user = await res.json();
+
+        // Fill form fields
+        document.getElementById("firstName").value = user.firstName || "";
+        document.getElementById("lastName").value = user.lastName || "";
+        document.getElementById("email").value = user.email || "";
+        document.getElementById("phone").value = user.phone || "";
+        document.getElementById("address").value = user.address || "";
+        document.getElementById("pincode").value = user.pincode || "";
+        document.getElementById("status").value = user.status || "Active";
+
+        // ✅ Show latest data for the user's old pincode
+        if (user.pincode) {
+          await fetchZipDetails(user.pincode);
+        }
+      } catch (err) {
+        alert("Error loading user data");
+        console.error(err);
+      }
+    }
+
+    // Fetch location info by ZIP
+    async function fetchZipDetails(pin) {
+      if (!pin) return;
+      try {
+        const res = await fetch(`/api/zipcode/${pin}`);
+        if (!res.ok) throw new Error("Failed to fetch ZIP info");
+        const data = await res.json();
+
+        if (data && data.country && data.state && data.city) {
+          document.getElementById("country").value = data.country;
+          document.getElementById("state").value = data.state;
+          document.getElementById("city").value = data.city;
+        } else {
+          document.getElementById("country").value = "";
+          document.getElementById("state").value = "";
+          document.getElementById("city").value = "";
+        }
+      } catch (err) {
+        console.error("ZIP Fetch Error:", err);
+      }
+    }
+
+    // ✅ When user changes ZIP manually, auto-fetch new location
+    document.getElementById("pincode").addEventListener("input", (e) => {
+      const pin = e.target.value.trim();
+      if (pin.length >= 5) fetchZipDetails(pin);
+    });
+
+    // Save user details
+    document.getElementById("editForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const updates = {
+        firstName: document.getElementById("firstName").value,
+        lastName: document.getElementById("lastName").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value,
+        pincode: document.getElementById("pincode").value,
+        status: document.getElementById("status").value
+      };
+
+      try {
+        const res = await fetch(`/api/users/${userId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updates)
+        });
+
+        if (res.ok) {
+          alert("User updated successfully!");
+          window.location.href = "user.html";
+        } else {
+          const data = await res.json();
+          alert(data.error || "Update failed!");
+        }
+      } catch (err) {
+        alert("Error updating user!");
+        console.error(err);
+      }
+    });
+
+    loadUser();
+  </script> -->
+
+
+
+
+
+  <script>
+    const token = localStorage.getItem("token");
+    const params = new URLSearchParams(window.location.search);
+    const userId = params.get("id");
+
+    if (!token) {
+      alert("Login required!");
+      window.location.href = "login.html";
+    }
+
+    // Load user data
+    async function loadUser() {
+      try {
+        const res = await fetch(`/api/users/${userId}`, {
+          headers: {
+            "Authorization": "Bearer " + token
+          }
+        });
+
+        if (!res.ok) throw new Error("Failed to fetch user");
+        const user = await res.json();
+
+        document.getElementById("firstName").value = user.firstName || "";
+        document.getElementById("lastName").value = user.lastName || "";
+        document.getElementById("email").value = user.email || "";
+        document.getElementById("phone").value = user.phone || "";
+        document.getElementById("address").value = user.address || "";
+        document.getElementById("pincode").value = user.pincode || "";
+        document.getElementById("status").value = user.status || "Active";
+
+        if (user.pincode) {
+          await fetchZipDetails(user.pincode);
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Error loading user data");
+      }
+    }
+
+    async function fetchZipDetails(pin) {
+      if (!pin) return;
+      try {
+        const res = await fetch(`/api/zipcode/${pin}`, {
+          headers: {
+            "Authorization": "Bearer " + token
+          }
+        });
+
+        const data = await res.json();
+        document.getElementById("country").value = data.country || "";
+        document.getElementById("state").value = data.state || "";
+        document.getElementById("city").value = data.city || "";
+      } catch (err) {
+        console.error("ZIP Fetch Error:", err);
+      }
+    }
+
+    document.getElementById("pincode").addEventListener("input", (e) => {
+      const pin = e.target.value.trim();
+      if (pin.length >= 5) fetchZipDetails(pin);
+    });
+
+    document.getElementById("editForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const updates = {
+        firstName: firstName.value,
+        lastName: lastName.value,
+        email: email.value,
+        phone: phone.value,
+        address: address.value,
+        pincode: pincode.value,
+        status: status.value
+      };
+
+      try {
+        const res = await fetch(`/api/users/${userId}`, {
+          method: "PUT",
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(updates)
+        });
+
+        if (res.ok) {
+          alert("User updated successfully!");
+          window.location.href = "user.html";
+        } else {
+          const data = await res.json();
+          alert(data.error || "Update failed!");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Error updating user!");
+      }
+    });
+
+    loadUser();
+  </script>
+
+</body>
+
+</html>
